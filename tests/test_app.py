@@ -13,6 +13,9 @@ from playwright.sync_api import expect
 
 WEB = Path(__file__).parent.parent / "web"
 
+# legend swatches are little svgs too, only the real chart has a viewBox
+CHART = "#chart svg[viewBox]"
+
 
 @pytest.fixture(scope="session")
 def url():
@@ -29,7 +32,7 @@ def app(page, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("console", lambda msg: msg.type == "error" and errors.append(msg.text))
     page.goto(url)
-    expect(page.locator("#chart svg")).to_be_visible(timeout=60_000)
+    expect(page.locator(CHART)).to_be_visible(timeout=60_000)
     yield page
     assert errors == []
 
@@ -70,7 +73,7 @@ def test_says_when_a_choice_has_no_data(app):
     # Monaco has no consumption estimate in the OWID file
     app.select_option("#country", "Monaco")
     expect(app.locator("#status")).to_contain_text("no consumption-based estimate")
-    expect(app.locator("#chart svg")).to_have_count(0)
+    expect(app.locator(CHART)).to_have_count(0)
 
 
 def test_says_when_the_data_cannot_load(page, url):
