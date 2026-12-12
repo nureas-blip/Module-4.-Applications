@@ -3,18 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Carbon dioxide emissions</title>
+    <title>Where are a country's emissions counted?</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <main>
-      <h1>Carbon dioxide emissions</h1>
+      <h1>Where are a country's emissions counted?</h1>
       <p>
-        Choose a country and a measure to see how its fossil carbon dioxide
-        emissions have changed. The data come from
-        <a href="https://github.com/owid/co2-data">Our World in Data</a>, the
-        same file we used in the climate module.
+        Countries normally count the CO₂ released within their own boundaries 
+        from their companies, power plants and cars. That’s called 
+        <strong>production-based</strong> emissions. But many items are created 
+        in one country and sold in another. <strong>Consumption-based</strong> 
+        emissions shift the emissions from creating those things to 
+        the country that consumes them.
+      </p>
+      <p>
+        If consumption is higher than production, the country imports more
+        emissions in goods than it exports, so its own factories make its carbon
+        footprint look smaller than it is. Pick a country to compare the two. The
+        data come from
+        <a href="https://github.com/owid/co2-data">Our World in Data</a>, which
+        has consumption-based estimates from 1990 for about 120 countries.
       </p>
 
       <form id="controls">
@@ -25,15 +35,13 @@
         <label>
           Measure
           <select id="measure">
-            <option value="co2">Annual emissions</option>
-            <option value="co2_per_capita">Emissions per person</option>
-            <option value="share_global_co2">Share of global emissions</option>
-            <option value="cumulative_co2">Cumulative emissions</option>
+            <option value="total">Total emissions</option>
+            <option value="person">Emissions per person</option>
           </select>
         </label>
         <label>
           First year <output id="start-label"></output>
-          <input id="start" type="range" min="1850" max="2020" step="10" value="1950" />
+          <input id="start" type="range" min="1990" max="2015" step="1" value="1990" />
         </label>
       </form>
 
