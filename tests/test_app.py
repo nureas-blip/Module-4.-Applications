@@ -1,7 +1,6 @@
-"""Smoke tests: open the app in a headless browser and check that it works.
+"""Open the app in a headless browser and check it does what it says.
 
-Run them with `pytest`. They serve the web/ folder locally, so they test the same files
-GitHub Pages publishes.
+Run with `pytest`. Serves the web/ folder locally, same files GitHub Pages publishes.
 """
 
 import functools
@@ -24,8 +23,6 @@ def url():
     server.shutdown()
 
 
-# Opens the app, waits for the first chart, and fails the test if the browser console shows
-# any error.
 @pytest.fixture
 def app(page, url):
     errors = []
@@ -38,7 +35,24 @@ def app(page, url):
 
 
 def test_chart_draws(app):
-    expect(app.locator("#caption")).to_contain_text("United States")
+    expect(app.locator("#caption")).to_contain_text("United Kingdom")
+
+
+def test_UKimportsMore(app):
+    # module 1 task 4.4 had UK consumption way above production, should say so here too
+    expect(app.locator("#caption")).to_contain_text("higher")
+    expect(app.locator("#caption")).to_contain_text("imports more")
+
+
+def test_chinaexports(app):
+    app.select_option("#country", "China")
+    expect(app.locator("#caption")).to_contain_text("lower")
+    expect(app.locator("#caption")).to_contain_text("exports more")
+
+
+def test_PerPerson_units(app):
+    app.select_option("#measure", "person")
+    expect(app.locator("#caption")).to_contain_text("per person")
 
 
 def test_controls_redraw_chart(app):
@@ -48,14 +62,14 @@ def test_controls_redraw_chart(app):
 
 def test_fits_a_phone_screen(app):
     app.set_viewport_size({"width": 390, "height": 844})
-    overflow = app.evaluate("document.documentElement.scrollWidth > window.innerWidth")
-    assert not overflow
+    test = app.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+    assert not test, "page scrolls sideways on a phone"
 
 
 def test_says_when_a_choice_has_no_data(app):
-    # Monaco has no emissions data in the Our World in Data file.
+    # Monaco has no consumption estimate in the OWID file
     app.select_option("#country", "Monaco")
-    expect(app.locator("#status")).to_contain_text("no data")
+    expect(app.locator("#status")).to_contain_text("no consumption-based estimate")
     expect(app.locator("#chart svg")).to_have_count(0)
 
 
